@@ -9,8 +9,19 @@ Live (old static version): https://gauravsingh-code.github.io/portfolio/ — the
 All text, links, skills, experience and projects live in **`src/data/portfolioData.ts`**.
 Replace `public/resume.pdf` to update the downloadable resume.
 
-To enable the contact form, create a free form at https://formspree.io and paste its ID into
-`formspreeId` in `portfolioData.ts`. Until then the form opens the visitor's email app.
+### Contact form (SMTP)
+
+Each message is sent to you by email from your own address, through `api/contact.ts` (a server
+function), using the HTML template in `api/_contactTemplate.ts`. SMTP details live in environment
+variables, never in the site code.
+
+1. Gmail: turn on 2-Step Verification, then create an App Password at
+   https://myaccount.google.com/apppasswords.
+2. Copy `.env.example` to `.env.local` and fill in your email and the App Password.
+3. Restart `npm run dev` and send a test message from the form.
+
+When deployed on Vercel, add the same variables under **Project → Settings → Environment Variables**.
+The form needs a host that runs server functions (Vercel); GitHub Pages is static-only.
 
 ## Run locally
 

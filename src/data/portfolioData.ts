@@ -74,8 +74,9 @@ export const about = {
 
 export const skills: SkillGroup[] = [
   { title: 'Frontend', skills: ['HTML', 'CSS', 'JavaScript', 'React', 'jQuery', 'Tailwind CSS'] },
-  { title: 'Backend', skills: ['Node.js', 'PHP', 'Laravel', '.NET'] },
+  { title: 'Backend', skills: ['Node.js', 'FastAPI', 'PHP', 'Laravel', '.NET'] },
   { title: 'Languages', skills: ['C', 'C++', 'Java', 'Python'] },
+  { title: 'AI & Data', skills: ['NumPy', 'Pandas', 'RAG'] },
   { title: 'Database', skills: ['SQL', 'MySQL', 'PostgreSQL'] },
   { title: 'Tools', skills: ['Git', 'GitHub', 'GitLab', 'Docker', 'Postman', 'VS Code'] },
   {
@@ -226,6 +227,3 @@ export const navLinks = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// Paste your Formspree form ID here (e.g. 'xyzabcd') to enable the contact form.
-// Leave empty and the form will open the visitor's email app instead.
-export const formspreeId = ''

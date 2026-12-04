@@ -98,9 +98,44 @@ body {
   }
 }
 
+/* Continuous rotation for the hero orbit. Set the speed per element with --dur. */
+.spin {
+  animation: spin var(--dur, 40s) linear infinite;
+}
+.spin-rev {
+  animation: spin var(--dur, 40s) linear infinite reverse;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Hovering the hero orbit pauses the chips so they can be read */
+.orbit-stage:hover .orbit-pause {
+  animation-play-state: paused;
+}
+
+.twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gradient-text,
-  .marquee-track {
+  .marquee-track,
+  .spin,
+  .spin-rev,
+  .twinkle {
     animation: none;
   }
 }

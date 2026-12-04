@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { formspreeId, personal } from '../data/portfolioData'
+import { personal } from '../data/portfolioData'
 import { GithubIcon, LinkedinIcon } from './Icons'
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [errorText, setErrorText] = useState('')
 
   const copyEmail = async () => {
     await navigator.clipboard.writeText(personal.email)
@@ -17,27 +18,23 @@ export default function Contact() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
-    const data = new FormData(form)
-
-    // No Formspree ID yet? Open the visitor's email app instead.
-    if (!formspreeId) {
-      const subject = encodeURIComponent(`Portfolio message from ${data.get('name')}`)
-      const body = encodeURIComponent(`${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`)
-      window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`
-      return
-    }
+    const data = Object.fromEntries(new FormData(form))
 
     setStatus('sending')
+    setErrorText('')
     try {
-      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+      // Handled by api/contact.ts, which sends the email over SMTP on the server.
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, page: window.location.href }),
       })
-      if (!res.ok) throw new Error()
+      const result = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(result.error)
       setStatus('sent')
       form.reset()
-    } catch {
+    } catch (err) {
+      setErrorText(err instanceof Error ? err.message : '')
       setStatus('error')
     }
   }
@@ -143,6 +140,8 @@ export default function Contact() {
               <input name="email" type="email" required placeholder="Your email" className={inputClass} />
             </div>
             <textarea name="message" required rows={5} placeholder="Your message" className={inputClass} />
+            {/* Honeypot: hidden from people, filled in by spam bots, ignored by the server. */}
+            <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <motion.button
               type="submit"
               whileHover={{ scale: 1.02 }}
@@ -159,7 +158,7 @@ export default function Contact() {
             )}
             {status === 'error' && (
               <motion.p initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="text-sm text-red-500">
-                Something went wrong. Please email me directly instead.
+                {errorText || 'Something went wrong.'} Please email me directly at {personal.email}.
               </motion.p>
             )}
           </motion.form>

@@ -2,20 +2,12 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowRight, Download, Mail, MapPin } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { personal } from '../data/portfolioData'
+import HeroOrbit from './HeroOrbit'
 import { GithubIcon, LinkedinIcon } from './Icons'
 
 // Parent fades children in one after another
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.15, delayChildren: 0.3 } } }
 const item = { hidden: { opacity: 0, y: 25 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }
-
-// Tech chips that float around the avatar
-const chips = [
-  { label: 'React', className: 'top-2 -left-6', duration: 4 },
-  { label: 'Node.js', className: 'top-10 -right-10', duration: 5 },
-  { label: 'C++', className: 'bottom-16 -left-12', duration: 4.5 },
-  { label: 'Python', className: 'bottom-2 right-0', duration: 5.5 },
-  { label: 'SQL', className: 'top-1/2 -right-16', duration: 6 },
-]
 
 export default function Hero() {
   // Rotate through the roles every 2.5 seconds
@@ -122,40 +114,8 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Animated avatar (desktop only) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.6 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.6, type: 'spring' }}
-          className="relative mx-auto hidden h-72 w-72 lg:block"
-        >
-          {/* Spinning gradient ring */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-            className="absolute inset-0 rounded-full"
-            style={{ background: 'conic-gradient(from 0deg, var(--accent), transparent 40%, var(--accent-2), transparent 80%, var(--accent))' }}
-          />
-          <div className="absolute inset-1 grid place-items-center rounded-full bg-bg">
-            <span className="gradient-text font-mono text-7xl font-bold">{personal.initials}</span>
-          </div>
-
-          {chips.map((chip, i) => (
-            <motion.span
-              key={chip.label}
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
-              transition={{
-                opacity: { delay: 1 + i * 0.15 },
-                scale: { delay: 1 + i * 0.15, type: 'spring' },
-                y: { duration: chip.duration, repeat: Infinity, ease: 'easeInOut' },
-              }}
-              className={`card absolute px-3 py-1.5 font-mono text-xs text-accent ${chip.className}`}
-            >
-              {chip.label}
-            </motion.span>
-          ))}
-        </motion.div>
+        {/* Animated avatar with orbiting skills (desktop only) */}
+        <HeroOrbit />
       </motion.div>
 
       {/* Scroll hint */}
